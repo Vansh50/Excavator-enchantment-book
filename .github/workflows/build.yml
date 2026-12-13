@@ -1,5 +1,3 @@
-.github/workflows/build.yml
-
 name: Build Excavator Mod
 
 on:

@@ -23,12 +23,10 @@ jobs:
           mkdir source
           unzip -q ExcavatorEnchantments-Fabric-26.3-source.zip -d source
 
-      - name: Build mod
+            - name: Build mod
         run: |
-          GRADLEW=$(find source -name gradlew -type f | head -n 1)
-          if [ -z "$GRADLEW" ]; then
-            echo "Gradle wrapper not found"
-            exit 1
+          cd source
+          gradle build
           fi
           chmod +x "$GRADLEW"
           cd "$(dirname "$GRADLEW")"
